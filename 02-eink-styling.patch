@@ -1,8 +1,6 @@
-diff --git a/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCanvasDrawing.kt b/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCanvasDrawing.kt
-index d86861018c..19cb6235c3 100644
 --- a/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCanvasDrawing.kt
 +++ b/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCanvasDrawing.kt
-@@ -423,7 +423,8 @@ internal class ReviewDiffCanvasDrawing(context: Context) {
+@@ -438,7 +438,8 @@
      val changed = row.change == "add" || row.change == "delete"
      if (lines.nativeLayout != null || row.wordDiffRanges.isEmpty() || !changed) return
      val color = if (row.change == "add") theme.addBar else theme.deleteBar
@@ -12,11 +10,9 @@ index d86861018c..19cb6235c3 100644
      configureCodePaint(theme.text, 0, style)
      val fontHeight = textPaint.fontMetrics.run { descent - ascent }
      val highlightHeight = max(4f * density, min(bottom - top - 4f * density, fontHeight))
-diff --git a/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCodeLayout.kt b/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCodeLayout.kt
-index 83f32788e8..392a5a15b2 100644
 --- a/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCodeLayout.kt
 +++ b/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCodeLayout.kt
-@@ -171,7 +171,8 @@ internal class CodeLayoutCache {
+@@ -171,7 +171,8 @@
      }
      if (row.change == "add" || row.change == "delete") {
        val bar = if (row.change == "add") theme.addBar else theme.deleteBar
@@ -26,11 +22,9 @@ index 83f32788e8..392a5a15b2 100644
        for (range in row.wordDiffRanges) {
          val start = range.start.coerceIn(0, text.length)
          val end = range.end.coerceIn(start, text.length)
-diff --git a/apps/mobile/scripts/generate-highlights.mts b/apps/mobile/scripts/generate-highlights.mts
-index be7ed93d50..1d088527a7 100644
 --- a/apps/mobile/scripts/generate-highlights.mts
 +++ b/apps/mobile/scripts/generate-highlights.mts
-@@ -12,6 +12,7 @@ import * as NodeModule from "node:module";
+@@ -12,6 +12,7 @@
  import * as NodeOS from "node:os";
  import * as NodePath from "node:path";
  import * as NodeURL from "node:url";
@@ -38,7 +32,7 @@ index be7ed93d50..1d088527a7 100644
  
  const WASM2C_VERSION = "1.0.42";
  const THEMES = { light: "pierre-light", dark: "pierre-dark" } as const;
-@@ -64,6 +65,10 @@ export async function computeHighlightsData() {
+@@ -64,6 +65,10 @@
    );
  
    const themeStyles: Record<string, Array<readonly [string, number]>> = {};
@@ -49,7 +43,7 @@ index be7ed93d50..1d088527a7 100644
    for (const [scheme, name] of Object.entries(THEMES)) {
      const { default: theme } = await importDist<{ default: unknown }>(
        source.root,
-@@ -72,6 +77,7 @@ export async function computeHighlightsData() {
+@@ -72,6 +77,7 @@
      const { fg, styles } = prepareTheme(theme);
      // Mirrors `lineRecordsToTokens`: unstyled tokens take the theme foreground.
      themeStyles[scheme] = styles.map((style, tokenId) => {
@@ -57,7 +51,7 @@ index be7ed93d50..1d088527a7 100644
        const color = style?.color ?? fg;
        if (!/^#[0-9a-f]{6}([0-9a-f]{2})?$/iu.test(color)) {
          throw new Error(`${name} token ${tokenId} has a color React Native cannot draw: ${color}`);
-@@ -143,6 +149,11 @@ function resolveWasm2c(): { readonly binary: string; readonly prefix: string } {
+@@ -143,6 +149,11 @@
  }
  
  async function generate() {
@@ -69,19 +63,17 @@ index be7ed93d50..1d088527a7 100644
    const source = resolveHighlightsPackage();
    const wasm2c = resolveWasm2c();
    const scratch = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-highlights-"));
-diff --git a/apps/mobile/src/features/files/SourceFileSurface.tsx b/apps/mobile/src/features/files/SourceFileSurface.tsx
-index 0919052e74..b07174d232 100644
 --- a/apps/mobile/src/features/files/SourceFileSurface.tsx
 +++ b/apps/mobile/src/features/files/SourceFileSurface.tsx
-@@ -27,6 +27,7 @@ import {
+@@ -27,6 +27,7 @@
  import { createNativeReviewDiffTheme } from "../review/nativeReviewDiffAdapter";
- import { REVIEW_MONO_FONT_FAMILY, renderVisibleWhitespace } from "../review/reviewDiffRendering";
+ import { renderVisibleWhitespace } from "../review/reviewDiffRendering";
  import type { HighlightedToken } from "../../lib/highlights";
 +import { codeTokenTextStyle, E_INK_CODE_COLORS } from "../../lib/eInkCodeTheme";
  import { cn } from "../../lib/cn";
  import type { ResolvedMobileCodeSurface } from "../../lib/appearancePreferences";
  import { useAppearanceCodeSurface } from "../settings/appearance/useAppearanceCodeSurface";
-@@ -66,6 +67,7 @@ const HighlightedSourceLine = function HighlightedSourceLine(props: {
+@@ -66,6 +67,7 @@
    readonly tokens: ReadonlyArray<HighlightedToken> | null;
    readonly highlighted: boolean;
    readonly wordBreak: boolean;
@@ -89,9 +81,9 @@ index 0919052e74..b07174d232 100644
    readonly onLongPress?: () => void;
  }) {
    const gt = useGT();
-@@ -81,6 +83,9 @@ const HighlightedSourceLine = function HighlightedSourceLine(props: {
+@@ -80,6 +82,9 @@
+         style={{
            width: props.codeSurface.gutterWidth,
-           fontFamily: REVIEW_MONO_FONT_FAMILY,
            fontSize: props.codeSurface.lineNumberFontSize,
 +          ...(props.scheme === "light"
 +            ? ({ color: E_INK_CODE_COLORS.text, fontWeight: "500" } as const)
@@ -99,16 +91,16 @@ index 0919052e74..b07174d232 100644
            lineHeight: props.codeSurface.rowHeight,
          }}
        >
-@@ -94,6 +99,8 @@ const HighlightedSourceLine = function HighlightedSourceLine(props: {
+@@ -92,6 +97,8 @@
+         className="flex-1 font-mono font-normal text-foreground"
          style={{
-           fontFamily: REVIEW_MONO_FONT_FAMILY,
            fontSize: props.codeSurface.fontSize,
 +          ...codeTokenTextStyle(null, props.scheme),
 +          ...(props.scheme === "light" ? { color: E_INK_CODE_COLORS.text } : {}),
            lineHeight: props.codeSurface.rowHeight,
            minWidth: props.wordBreak ? undefined : 320,
          }}
-@@ -105,15 +112,6 @@ const HighlightedSourceLine = function HighlightedSourceLine(props: {
+@@ -103,15 +110,6 @@
                  const start = offset;
                  offset += token.content.length;
  
@@ -124,36 +116,36 @@ index 0919052e74..b07174d232 100644
                  return (
                    <NativeText
                      key={`${start}:${token.content.length}:${token.color ?? ""}`}
-@@ -124,8 +122,7 @@ const HighlightedSourceLine = function HighlightedSourceLine(props: {
+@@ -121,8 +119,7 @@
+                     }
                      style={{
                        color: token.color ?? undefined,
-                       fontFamily: REVIEW_MONO_FONT_FAMILY,
 -                      fontWeight,
 -                      fontStyle,
-+                      ...codeTokenTextStyle(token.fontStyle, props.scheme),
++                            ...codeTokenTextStyle(token.fontStyle, props.scheme),
                      }}
                    >
                      {token.content.length > 0 ? renderVisibleWhitespace(token.content) : " "}
-@@ -233,7 +230,7 @@ function NativeSourceFileSurface(
+@@ -230,7 +227,7 @@
      : NATIVE_SOURCE_CONTENT_WIDTH;
  
    return (
 -    <View className="relative flex-1 bg-sheet">
-+    <View className="relative flex-1 bg-sheet" style={scheme === "light" ? { backgroundColor: E_INK_CODE_COLORS.background } : undefined}>
++    <View className="relative flex-1 bg-sheet" style={themeAppearance === "light" ? { backgroundColor: E_INK_CODE_COLORS.background } : undefined}>
        <SourceHighlightStatusView status={status} />
        <NativeView
          collapsable={false}
-@@ -270,7 +267,8 @@ function NativeSourceFileSurface(
+@@ -267,7 +264,8 @@
  function JavaScriptSourceFileSurface(props: SourceFileSurfaceProps) {
    const usesAutomaticInsets = Platform.OS === "ios" && !props.embedded;
    const appTheme = useUniwindTheme();
 -  const foreground = appTheme["--color-foreground"];
 +  const { themeAppearance: scheme } = useAppearancePreferences();
 +  const foreground = scheme === "light" ? E_INK_CODE_COLORS.text : appTheme["--color-foreground"];
-   const { codeSurface, codeWordBreak } = useAppearanceCodeSurface();
+   const { codeSurface, codeWordBreak, monoFontFamily } = useAppearanceCodeSurface();
    const { normalizedContents, lines, status, targetIndex, tokens } = useSourceFileModel(props);
    const selectableTokens = props.selectable ? boundedSelectableSourceTokens(tokens) : null;
-@@ -310,6 +308,7 @@ function JavaScriptSourceFileSurface(props: SourceFileSurfaceProps) {
+@@ -307,6 +305,7 @@
        line={item}
        tokens={tokens?.[index] ?? null}
        highlighted={index === targetIndex}
@@ -161,15 +153,15 @@ index 0919052e74..b07174d232 100644
        wordBreak={codeWordBreak}
        onLongPress={onLongPressLine ? () => onLongPressLine(index + 1) : undefined}
      />
-@@ -321,6 +320,7 @@ function JavaScriptSourceFileSurface(props: SourceFileSurfaceProps) {
+@@ -318,6 +317,7 @@
        selectable
        style={{
          color: foreground,
 +        ...codeTokenTextStyle(null, scheme),
-         fontFamily: REVIEW_MONO_FONT_FAMILY,
+         fontFamily: monoFontFamily,
          fontSize: codeSurface.fontSize,
          lineHeight: codeSurface.rowHeight,
-@@ -340,14 +340,7 @@ function JavaScriptSourceFileSurface(props: SourceFileSurfaceProps) {
+@@ -337,14 +337,7 @@
                            key={`${index}:${tokenIndex}`}
                            style={{
                              color: token.color ?? foreground,
@@ -185,7 +177,7 @@ index 0919052e74..b07174d232 100644
                            }}
                          >
                            {token.content}
-@@ -434,7 +427,7 @@ function JavaScriptSourceFileSurface(props: SourceFileSurfaceProps) {
+@@ -431,7 +424,7 @@
    );
  
    return (
@@ -194,19 +186,17 @@ index 0919052e74..b07174d232 100644
        {usesWebSelection ? null : <SourceHighlightStatusView status={status} />}
        {usesLineList ? (
          codeWordBreak ? (
-diff --git a/apps/mobile/src/features/files/nativeSourceFileAdapter.ts b/apps/mobile/src/features/files/nativeSourceFileAdapter.ts
-index a85328fbb2..e2baf054f2 100644
 --- a/apps/mobile/src/features/files/nativeSourceFileAdapter.ts
 +++ b/apps/mobile/src/features/files/nativeSourceFileAdapter.ts
-@@ -11,6 +11,7 @@ export const NATIVE_SOURCE_CONTENT_WIDTH = 32_000;
+@@ -10,6 +10,7 @@
  
  export function createNativeSourceStyle(
    codeSurface: ResolvedMobileCodeSurface,
 +  scheme: "light" | "dark",
+   fonts: { readonly code: string; readonly ui: string; readonly uiBold: string },
  ): NativeReviewDiffStyle {
    return {
-     rowHeight: codeSurface.rowHeight,
-@@ -20,9 +21,9 @@ export function createNativeSourceStyle(
+@@ -23,9 +24,9 @@
      codePadding: codeSurface.codePadding,
      textVerticalInset: codeSurface.textVerticalInset,
      codeFontSize: codeSurface.fontSize,
@@ -215,11 +205,9 @@ index a85328fbb2..e2baf054f2 100644
      lineNumberFontSize: codeSurface.lineNumberFontSize,
 -    lineNumberFontWeight: "regular",
 +    lineNumberFontWeight: scheme === "light" ? "medium" : "regular",
-     emptyStateFontSize: Math.round(
-       MOBILE_TYPOGRAPHY.label.fontSize * (codeSurface.fontSize / MOBILE_CODE_SURFACE.fontSize),
-     ),
-diff --git a/apps/mobile/src/features/review/ReviewCommentCard.tsx b/apps/mobile/src/features/review/ReviewCommentCard.tsx
-index 33ceebfcc7..a019869f76 100644
+   };
+ }
+ 
 --- a/apps/mobile/src/features/review/ReviewCommentCard.tsx
 +++ b/apps/mobile/src/features/review/ReviewCommentCard.tsx
 @@ -1,3 +1,4 @@
@@ -227,7 +215,7 @@ index 33ceebfcc7..a019869f76 100644
  import { useMessages } from "gt-react-native";
  import { memo, useMemo, useState } from "react";
  import { getFiletypeFromFileName } from "@pierre/diffs/utils/getFiletypeFromFileName";
-@@ -203,14 +204,18 @@ export const ReviewCommentCard = memo(function ReviewCommentCard(props: {
+@@ -202,14 +203,18 @@
            showsHorizontalScrollIndicator={false}
            bounces={false}
            className="border-t"
@@ -245,10 +233,10 @@ index 33ceebfcc7..a019869f76 100644
 -              color: props.colors.text,
 +              color: nativeReviewDiffTheme.text,
 +              ...codeTokenTextStyle(null, appearanceScheme),
-               fontFamily: REVIEW_MONO_FONT_FAMILY,
                fontSize: codeSurface.fontSize,
                lineHeight: codeSurface.rowHeight,
-@@ -227,9 +232,8 @@ export const ReviewCommentCard = memo(function ReviewCommentCard(props: {
+             }}
+@@ -225,9 +230,8 @@
                          <NativeText
                            key={tokenIndex}
                            style={{
@@ -260,8 +248,6 @@ index 33ceebfcc7..a019869f76 100644
                            }}
                          >
                            {token.content}
-diff --git a/apps/mobile/src/features/review/ReviewCommentComposerSheet.tsx b/apps/mobile/src/features/review/ReviewCommentComposerSheet.tsx
-index 881f67e866..b79cd21802 100644
 --- a/apps/mobile/src/features/review/ReviewCommentComposerSheet.tsx
 +++ b/apps/mobile/src/features/review/ReviewCommentComposerSheet.tsx
 @@ -1,3 +1,4 @@
@@ -269,7 +255,7 @@ index 881f67e866..b79cd21802 100644
  import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
  import { TextInputWrapper } from "expo-paste-input";
  import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
-@@ -229,10 +230,10 @@ export function ReviewCommentComposerSheet(props: ReviewCommentComposerSheetProp
+@@ -234,10 +235,10 @@
                          <View
                            key={line.id}
                            className={cn("flex-row items-start", changeTone(line.change))}
@@ -282,23 +268,23 @@ index 881f67e866..b79cd21802 100644
                              {lineNumber ?? ""}
                            </Text>
                            <View className="min-w-0 flex-1 shrink-0 px-1 py-1">
-diff --git a/apps/mobile/src/features/review/nativeReviewDiffAdapter.ts b/apps/mobile/src/features/review/nativeReviewDiffAdapter.ts
-index 4c00c24c1f..a01080257b 100644
 --- a/apps/mobile/src/features/review/nativeReviewDiffAdapter.ts
 +++ b/apps/mobile/src/features/review/nativeReviewDiffAdapter.ts
 @@ -1,3 +1,4 @@
 +import { E_INK_CODE_COLORS } from "../../lib/eInkCodeTheme";
  import { cutLineNoteStart } from "@t3tools/shared/diffCutLines";
+ import { diffChangeMarker } from "@t3tools/shared/diffExcerpt";
  import type { NativeReviewDiffRow, NativeReviewDiffTheme } from "../diffs/nativeReviewDiffSurface";
- import type { NativeReviewDiffFile } from "../diffs/nativeReviewDiffTypes";
-@@ -97,12 +98,13 @@ function opaqueNativeHexColor(color: string, background: string): string {
+@@ -106,6 +107,7 @@
  export function createNativeReviewDiffStyle(
    codeSurface: ResolvedMobileCodeSurface,
    wordWrap: boolean,
 +  scheme: "light" | "dark",
+   fonts: { readonly code: string; readonly ui: string; readonly uiBold: string },
  ) {
    return {
-     wordWrap,
+@@ -115,7 +117,7 @@
+     uiBoldFontFamily: fonts.uiBold,
      rowHeight: codeSurface.rowHeight,
      contentWidth: NATIVE_REVIEW_DIFF_CONTENT_WIDTH,
 -    changeBarWidth: 4,
@@ -306,7 +292,7 @@ index 4c00c24c1f..a01080257b 100644
      gutterWidth: codeSurface.gutterWidth,
      codePadding: codeSurface.codePadding,
      textVerticalInset: codeSurface.textVerticalInset,
-@@ -115,9 +117,9 @@ export function createNativeReviewDiffStyle(
+@@ -128,9 +130,9 @@
      fileHeaderCountColumnWidth: 38,
      fileHeaderCountGap: 5,
      codeFontSize: codeSurface.fontSize,
@@ -318,7 +304,7 @@ index 4c00c24c1f..a01080257b 100644
      hunkFontSize: 11,
      hunkFontWeight: "medium",
      fileHeaderFontSize: 11,
-@@ -235,19 +237,14 @@ export function createNativeReviewDiffTheme(
+@@ -248,19 +250,14 @@
    }
  
    return {
@@ -346,17 +332,15 @@ index 4c00c24c1f..a01080257b 100644
      warningText: nativeColor(appTheme["--color-warning-foreground"]),
      warningBackground: nativeColor(appTheme["--color-warning"]),
    };
-diff --git a/apps/mobile/src/features/review/reviewDiffRendering.tsx b/apps/mobile/src/features/review/reviewDiffRendering.tsx
-index 99b589e47c..50110a99dc 100644
 --- a/apps/mobile/src/features/review/reviewDiffRendering.tsx
 +++ b/apps/mobile/src/features/review/reviewDiffRendering.tsx
 @@ -1,3 +1,5 @@
 +import { codeTokenTextStyle, E_INK_CODE_COLORS } from "../../lib/eInkCodeTheme";
 +import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
- import { Platform, Text as NativeText, View } from "react-native";
+ import { Text as NativeText, View } from "react-native";
  
  import { cn } from "../../lib/cn";
-@@ -41,7 +43,24 @@ export function ReviewChangeBar(props: {
+@@ -35,7 +37,24 @@
    readonly change: ReviewRenderableLineRow["change"];
    readonly height?: number;
  }) {
@@ -381,7 +365,7 @@ index 99b589e47c..50110a99dc 100644
    if (props.change === "delete") {
      return (
        <View className="w-[5px] overflow-hidden" style={{ height }}>
-@@ -72,6 +91,9 @@ export function DiffTokenText(props: {
+@@ -66,6 +85,9 @@
    readonly fontSize?: number;
    readonly lineHeight?: number;
  }) {
@@ -391,23 +375,23 @@ index 99b589e47c..50110a99dc 100644
    const fontSize = props.fontSize ?? MOBILE_CODE_SURFACE.fontSize;
    const lineHeight = props.lineHeight ?? MOBILE_CODE_SURFACE.rowHeight;
    if (!props.tokens || props.tokens.length === 0) {
-@@ -84,6 +106,7 @@ export function DiffTokenText(props: {
-           fontFamily: REVIEW_MONO_FONT_FAMILY,
+@@ -77,6 +99,7 @@
+         style={{
            fontSize,
            lineHeight,
 +          ...baseStyle,
          }}
        >
          {renderVisibleWhitespace(props.fallback || " ")}
-@@ -100,6 +123,7 @@ export function DiffTokenText(props: {
-         fontFamily: REVIEW_MONO_FONT_FAMILY,
+@@ -92,6 +115,7 @@
+       style={{
          fontSize,
          lineHeight,
 +        ...baseStyle,
        }}
      >
        {(() => {
-@@ -112,23 +136,22 @@ export function DiffTokenText(props: {
+@@ -104,22 +128,21 @@
              token.fontStyle !== null && (token.fontStyle & 2) === 2
                ? ("700" as const)
                : ("500" as const);
@@ -422,10 +406,9 @@ index 99b589e47c..50110a99dc 100644
                selectable
                style={{
 -                color: token.color ?? undefined,
-+                color: token.color ?? (scheme === "light" ? E_INK_CODE_COLORS.text : undefined),
-                 fontFamily: REVIEW_MONO_FONT_FAMILY,
 -                fontWeight,
 -                fontStyle,
++                color: token.color ?? (scheme === "light" ? E_INK_CODE_COLORS.text : undefined),
 +                ...codeTokenTextStyle(token.fontStyle, scheme),
 +                ...(scheme === "dark" ? { fontWeight } : {}),
                  backgroundColor:
@@ -439,97 +422,43 @@ index 99b589e47c..50110a99dc 100644
                      : undefined,
                  borderRadius: token.diffHighlight ? 4 : undefined,
                }}
-diff --git a/apps/mobile/src/features/settings/appearance/useAppearanceCodeSurface.ts b/apps/mobile/src/features/settings/appearance/useAppearanceCodeSurface.ts
-index 5bd7bb4698..de3b210a92 100644
 --- a/apps/mobile/src/features/settings/appearance/useAppearanceCodeSurface.ts
 +++ b/apps/mobile/src/features/settings/appearance/useAppearanceCodeSurface.ts
-@@ -14,15 +14,18 @@ export function useAppearanceCodeSurface(): {
+@@ -15,7 +15,7 @@
    readonly nativeSourceStyle: ReturnType<typeof createNativeSourceStyle>;
    readonly nativeReviewDiffStyle: ReturnType<typeof createNativeReviewDiffStyle>;
  } {
--  const { appearance } = useAppearancePreferences();
-+  const { appearance, themeAppearance } = useAppearancePreferences();
+-  const { appearance, fontFamilies, monoFontFamily } = useAppearancePreferences();
++  const { appearance, themeAppearance, fontFamilies, monoFontFamily } = useAppearancePreferences();
+   const uiFontFamily = fontFamilies.regular;
+   const uiBoldFontFamily = fontFamilies.bold;
    const codeSurface = useMemo(
-     () => resolveMobileCodeSurface(appearance.codeFontSize),
-     [appearance.codeFontSize],
+@@ -24,21 +24,21 @@
    );
--  const nativeSourceStyle = useMemo(() => createNativeSourceStyle(codeSurface), [codeSurface]);
-+  const nativeSourceStyle = useMemo(
-+    () => createNativeSourceStyle(codeSurface, themeAppearance),
-+    [codeSurface, themeAppearance],
-+  );
+   const nativeSourceStyle = useMemo(
+     () =>
+-      createNativeSourceStyle(codeSurface, {
++      createNativeSourceStyle(codeSurface, themeAppearance, {
+         code: monoFontFamily,
+         ui: uiFontFamily,
+         uiBold: uiBoldFontFamily,
+       }),
+-    [codeSurface, monoFontFamily, uiBoldFontFamily, uiFontFamily],
++    [themeAppearance, codeSurface, monoFontFamily, uiBoldFontFamily, uiFontFamily],
+   );
    const nativeReviewDiffStyle = useMemo(
--    () => createNativeReviewDiffStyle(codeSurface, appearance.codeWordBreak),
--    [appearance.codeWordBreak, codeSurface],
-+    () => createNativeReviewDiffStyle(codeSurface, appearance.codeWordBreak, themeAppearance),
-+    [appearance.codeWordBreak, codeSurface, themeAppearance],
+     () =>
+-      createNativeReviewDiffStyle(codeSurface, appearance.codeWordBreak, {
++      createNativeReviewDiffStyle(codeSurface, appearance.codeWordBreak, themeAppearance, {
+         code: monoFontFamily,
+         ui: uiFontFamily,
+         uiBold: uiBoldFontFamily,
+       }),
+-    [appearance.codeWordBreak, codeSurface, monoFontFamily, uiBoldFontFamily, uiFontFamily],
++    [themeAppearance, appearance.codeWordBreak, codeSurface, monoFontFamily, uiBoldFontFamily, uiFontFamily],
    );
  
    return {
-diff --git a/apps/mobile/src/lib/highlights.test.ts b/apps/mobile/src/lib/highlights.test.ts
-index f2e097d3c3..32b6048438 100644
---- a/apps/mobile/src/lib/highlights.test.ts
-+++ b/apps/mobile/src/lib/highlights.test.ts
-@@ -1,5 +1,5 @@
- import { codeToTokens } from "@pierre/highlights";
--import { pierreDark, pierreLight } from "@pierre/highlights/themes";
-+import { pierreDark } from "@pierre/highlights/themes";
- import { describe, expect, it, vi } from "vite-plus/test";
- 
- import { resolveHighlightLanguage } from "./highlightLanguage";
-@@ -22,10 +22,7 @@ describe("highlightCode", () => {
-       "",
-     ].join("\n");
- 
--    for (const [scheme, theme] of [
--      ["light", pierreLight],
--      ["dark", pierreDark],
--    ] as const) {
-+    for (const [scheme, theme] of [["dark", pierreDark]] as const) {
-       const expected = codeToTokens(code, { lang: "tsx", theme }).tokens.map((line) =>
-         line.map((token) => ({
-           content: token.content,
-@@ -37,6 +34,20 @@ describe("highlightCode", () => {
-     }
-   });
- 
-+  it("uses black text and sparse typography in light mode", () => {
-+    const code = '// explanation\nfunction greet() { return "hello"; }\nlet name = greet();\nname;';
-+    const lines = highlightCode(code, "typescript", "light");
-+    expect(lines.flat().every((token) => token.color === "#000000")).toBe(true);
-+    expect(lines[0]).toEqual([{ content: "// explanation", color: "#000000", fontStyle: 3 }]);
-+    expect(lines[1]?.find((token) => token.content === "greet")?.fontStyle).toBe(2);
-+    expect(lines[2]?.find((token) => token.content === "greet")?.fontStyle).toBe(2);
-+    expect(lines[3]?.find((token) => token.content === "name")?.fontStyle).toBe(2);
-+    expect(
-+      lines[1]?.some((token) => token.content.includes("hello") && token.fontStyle === 1),
-+    ).toBe(true);
-+    expect(lines[1]?.find((token) => token.content.trim() === "function")?.fontStyle).toBe(0);
-+  });
-+
-   it("colors a command's embedded script with that script's grammar", () => {
-     const body = "import json\r\nprint(json.dumps({'ok': True}))";
-     const code = `python3 - <<'PY'\r\n${body}\r\nPY`;
-@@ -107,6 +118,15 @@ it.each(SAMPLES)("highlights $name in $hint", ({ code, hint }) => {
-   for (const scheme of ["light", "dark"] as const) {
-     const tokens = highlightCode(code, language, scheme);
-     expect(tokens.map((line) => line.map((token) => token.content).join("")).join("\n")).toBe(code);
--    expect(new Set(tokens.flat().map((token) => token.color)).size).toBeGreaterThan(1);
-+    if (scheme === "light") {
-+      expect(new Set(tokens.flat().map((token) => token.color))).toEqual(new Set(["#000000"]));
-+      if (code.startsWith("mov eax")) {
-+        expect(
-+          tokens[0]?.some((token) => token.content.trim() === "42" && token.fontStyle === 1),
-+        ).toBe(true);
-+      }
-+    } else {
-+      expect(new Set(tokens.flat().map((token) => token.color)).size).toBeGreaterThan(1);
-+    }
-   }
- });
-diff --git a/apps/mobile/src/lib/eInkCodeTheme.ts b/apps/mobile/src/lib/eInkCodeTheme.ts
-new file mode 100644
-index 0000000000..eef86eaeca
 --- /dev/null
 +++ b/apps/mobile/src/lib/eInkCodeTheme.ts
 @@ -0,0 +1,39 @@
@@ -572,3 +501,53 @@ index 0000000000..eef86eaeca
 +    fontStyle: flags & 1 ? ("italic" as const) : ("normal" as const),
 +  };
 +}
+--- a/apps/mobile/src/lib/highlights.test.ts
++++ b/apps/mobile/src/lib/highlights.test.ts
+@@ -1,5 +1,5 @@
+ import { codeToTokens } from "@pierre/highlights";
+-import { pierreDark, pierreLight } from "@pierre/highlights/themes";
++import { pierreDark } from "@pierre/highlights/themes";
+ import { describe, expect, it, vi } from "vite-plus/test";
+ import { highlightCode, tokenizeCode } from "./highlights";
+ 
+@@ -20,10 +20,7 @@
+       "",
+     ].join("\n");
+ 
+-    for (const [scheme, theme] of [
+-      ["light", pierreLight],
+-      ["dark", pierreDark],
+-    ] as const) {
++    for (const [scheme, theme] of [["dark", pierreDark]] as const) {
+       const expected = codeToTokens(code, { lang: "tsx", theme }).tokens.map((line) =>
+         line.map((token) => ({
+           content: token.content,
+@@ -33,6 +30,28 @@
+       );
+       expect(highlightCode(code, "tsx", scheme)).toEqual(expected);
+     }
++  });
++
++  it("uses black text and sparse typography in light mode", () => {
++    const code = '// explanation\nfunction greet() { return "hello"; }\nlet name = greet();\nname;';
++    const lines = highlightCode(code, "typescript", "light");
++    expect(lines.flat().every((token) => token.color === "#000000")).toBe(true);
++    expect(lines[0]).toEqual([{ content: "// explanation", color: "#000000", fontStyle: 3 }]);
++    expect(lines[1]?.find((token) => token.content === "greet")?.fontStyle).toBe(2);
++    expect(lines[2]?.find((token) => token.content === "greet")?.fontStyle).toBe(2);
++    expect(lines[3]?.find((token) => token.content === "name")?.fontStyle).toBe(2);
++    expect(
++      lines[1]?.some((token) => token.content.includes("hello") && token.fontStyle === 1),
++    ).toBe(true);
++    expect(lines[1]?.find((token) => token.content.trim() === "function")?.fontStyle).toBe(0);
++  });
++
++  it("keeps an over-long line as one plain token", () => {
++    const longLine = `const data = "${"x".repeat(1_000)}";`;
++    const [first, second] = highlightCode(`let a = 1;\n${longLine}`, "typescript", "dark");
++
++    expect(first?.length).toBeGreaterThan(1);
++    expect(second).toEqual([{ content: longLine, color: null, fontStyle: null }]);
+   });
+ });
+ 

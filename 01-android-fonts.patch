@@ -1,20 +1,11 @@
 --- a/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCanvasDrawing.kt
 +++ b/apps/mobile/modules/t3-review-diff/android/src/main/java/expo/modules/t3reviewdiff/ReviewDiffCanvasDrawing.kt
-@@ -35,7 +35,7 @@
-     Typeface.create(ReviewDiffTypefaces.regular, Typeface.ITALIC)
-   }
-   private val boldItalicCodeTypeface by lazy {
--    Typeface.create(ReviewDiffTypefaces.bold, Typeface.ITALIC)
-+    Typeface.create(ReviewDiffTypefaces.regular, Typeface.BOLD_ITALIC)
-   }
- 
-   init {
-@@ -523,7 +523,7 @@
- 
- private object ReviewDiffTypefaces {
-   val regular: Typeface = Typeface.create("monospace", Typeface.NORMAL)
--  private val medium: Typeface = Typeface.create("monospace-medium", Typeface.NORMAL)
-+  private val medium: Typeface = Typeface.create(regular, 500, false)
-   val bold: Typeface = Typeface.create("monospace", Typeface.BOLD)
- 
-   fun forWeight(weight: String): Typeface = when (weight.lowercase()) {
+@@ -617,7 +617,7 @@
+   private val fonts = ReactFontManager.getInstance()
+   val regular: Typeface = fonts.getTypeface(codeFamily, Typeface.NORMAL, assets)
+   private val medium: Typeface =
+-    if (codeFamily == "monospace") Typeface.create("monospace-medium", Typeface.NORMAL) else regular
++    Typeface.create(regular, 500, false)
+   val bold: Typeface = fonts.getTypeface(codeFamily, Typeface.BOLD, assets)
+   val italic: Typeface = fonts.getTypeface(codeFamily, Typeface.ITALIC, assets)
+   val boldItalic: Typeface = fonts.getTypeface(codeFamily, Typeface.BOLD_ITALIC, assets)
