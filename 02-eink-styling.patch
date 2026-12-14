@@ -73,14 +73,14 @@
  import { cn } from "../../lib/cn";
  import type { ResolvedMobileCodeSurface } from "../../lib/appearancePreferences";
  import { useAppearanceCodeSurface } from "../settings/appearance/useAppearanceCodeSurface";
-@@ -66,6 +67,7 @@
+@@ -70,6 +71,7 @@
    readonly tokens: ReadonlyArray<HighlightedToken> | null;
    readonly highlighted: boolean;
    readonly wordBreak: boolean;
 +  readonly scheme: "light" | "dark";
+   readonly onPress?: () => void;
    readonly onLongPress?: () => void;
  }) {
-   const gt = useGT();
 @@ -80,6 +82,9 @@
          style={{
            width: props.codeSurface.gutterWidth,
@@ -135,9 +135,10 @@
        <SourceHighlightStatusView status={status} />
        <NativeView
          collapsable={false}
-@@ -267,7 +264,8 @@
+@@ -279,8 +276,9 @@
  function JavaScriptSourceFileSurface(props: SourceFileSurfaceProps) {
    const usesAutomaticInsets = Platform.OS === "ios" && !props.embedded;
+   const insets = useSafeAreaInsets();
    const appTheme = useUniwindTheme();
 -  const foreground = appTheme["--color-foreground"];
 +  const { themeAppearance: scheme } = useAppearancePreferences();
@@ -145,14 +146,14 @@
    const { codeSurface, codeWordBreak, monoFontFamily } = useAppearanceCodeSurface();
    const { normalizedContents, lines, status, targetIndex, tokens } = useSourceFileModel(props);
    const selectableTokens = props.selectable ? boundedSelectableSourceTokens(tokens) : null;
-@@ -307,6 +305,7 @@
-       line={item}
-       tokens={tokens?.[index] ?? null}
-       highlighted={index === targetIndex}
-+      scheme={scheme}
-       wordBreak={codeWordBreak}
-       onLongPress={onLongPressLine ? () => onLongPressLine(index + 1) : undefined}
-     />
+@@ -323,6 +321,7 @@
+         line={item}
+         tokens={tokens?.[index] ?? null}
+         highlighted={hasSelection ? selectedRowIdSet.has(rowId) : index === targetIndex}
++        scheme={scheme}
+         wordBreak={codeWordBreak}
+         onPress={onPressLine ? () => onPressLine({ rowId, gesture: "tap" }) : undefined}
+         onLongPress={onPressLine ? () => onPressLine({ rowId, gesture: "longPress" }) : undefined}
 @@ -318,6 +317,7 @@
        selectable
        style={{
@@ -270,10 +271,11 @@
                            <View className="min-w-0 flex-1 shrink-0 px-1 py-1">
 --- a/apps/mobile/src/features/review/nativeReviewDiffAdapter.ts
 +++ b/apps/mobile/src/features/review/nativeReviewDiffAdapter.ts
-@@ -1,3 +1,4 @@
+@@ -1,4 +1,5 @@
 +import { E_INK_CODE_COLORS } from "../../lib/eInkCodeTheme";
  import { cutLineNoteStart } from "@t3tools/shared/diffCutLines";
- import { diffChangeMarker } from "@t3tools/shared/diffExcerpt";
+ import { diffChangeMarker, findDiffExcerpt } from "@t3tools/shared/diffExcerpt";
+ import { isFileReviewSectionId } from "@t3tools/shared/reviewCommentFormat";
  import type { NativeReviewDiffRow, NativeReviewDiffTheme } from "../diffs/nativeReviewDiffSurface";
 @@ -106,6 +107,7 @@
  export function createNativeReviewDiffStyle(
