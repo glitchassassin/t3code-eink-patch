@@ -213,7 +213,7 @@
 +++ b/apps/mobile/src/features/review/ReviewCommentCard.tsx
 @@ -1,3 +1,4 @@
 +import { codeTokenTextStyle } from "../../lib/eInkCodeTheme";
- import { useMessages } from "gt-react-native";
+ import { useMessages, useLocale } from "gt-react-native";
  import { memo, useMemo, useState } from "react";
  import { getFiletypeFromFileName } from "@pierre/diffs/utils/getFiletypeFromFileName";
 @@ -202,14 +203,18 @@
@@ -275,8 +275,8 @@
 +import { E_INK_CODE_COLORS } from "../../lib/eInkCodeTheme";
  import { cutLineNoteStart } from "@t3tools/shared/diffCutLines";
  import { diffChangeMarker, findDiffExcerpt } from "@t3tools/shared/diffExcerpt";
+ import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
  import { isFileReviewSectionId } from "@t3tools/shared/reviewCommentFormat";
- import type { NativeReviewDiffRow, NativeReviewDiffTheme } from "../diffs/nativeReviewDiffSurface";
 @@ -106,6 +107,7 @@
  export function createNativeReviewDiffStyle(
    codeSurface: ResolvedMobileCodeSurface,
